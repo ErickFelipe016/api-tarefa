@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+        <a href="/pagina/cadastrar" class="btn btn-primary">
+            + Nova Tarefa
+        </a>
+    </div>
+
+    <% if (tarefas.length === 0) { %>
+
+        <div class="card">
+            <p>Nenhuma tarefa cadastrada.</p>
+        </div>
+
+    <% } %>
+
+    <% tarefas.forEach(tarefa => { %>
+
+        <div class="card">
+
+            <h2>
+                <%= tarefa.titulo %>
+            </h2>
+
+            <p>
+                <%= tarefa.descricao %>
+            </p>
+
+            <p>
+                Prioridade:
+
+                <span class="badge <%= tarefa.prioridade %>">
+                    <%= tarefa.prioridade %>
+                </span>
+            </p>
+
+            <p class="status">
+                <% if (tarefa.concluida) { %>
+                    ✅ Concluída
+                <% } else { %>
+                    ❌ Pendente
+                <% } %>
+            </p>
+
+            <div class="actions">
+
+                <a
+                    href="/pagina/tarefa/<%= tarefa.id %>"
+                    class="btn btn-secondary"
+                >
+                    Ver detalhes
+                </a>
+
+                <form action="/pagina/concluir/<%= tarefa.id %>" method="POST">
+                    <button class="btn btn-success" type="submit">
+                        Alterar Status
+                    </button>
+                </form>
+
+                <form action="/pagina/excluir/<%= tarefa.id %>" method="POST">
+                    <button class="btn btn-danger" type="submit">
+                        Excluir
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    <% }) %>
+
+</div>
+
+</body>
+</html>
